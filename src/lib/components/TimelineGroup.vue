@@ -27,51 +27,53 @@
       :aria-hidden="revealExpanded ? undefined : 'true'"
     >
       <div class="tl-reveal__clipper">
-        <component
-          :is="railComponent"
-          v-if="contentMounted"
-          v-bind="railTransitionProps"
-          class="tl-group__rail"
-        >
-          <template v-if="$slots.row">
-            <!-- Keyed wrapper: custom row DOM survives item payload updates. -->
-            <div
-              v-for="(item, index) in group.items"
-              :key="item.id"
-              class="tl-row-slot"
-              :data-enter-index="index"
-            >
-              <slot
-                name="row"
+        <div class="tl-group__scroll" data-timeline-group-scroll>
+          <component
+            :is="railComponent"
+            v-if="contentMounted"
+            v-bind="railTransitionProps"
+            class="tl-group__rail"
+          >
+            <template v-if="$slots.row">
+              <!-- Keyed wrapper: custom row DOM survives item payload updates. -->
+              <div
+                v-for="(item, index) in group.items"
+                :key="item.id"
+                class="tl-row-slot"
+                :data-enter-index="index"
+              >
+                <slot
+                  name="row"
+                  :item="item"
+                  :expanded="isItemExpanded(item.id)"
+                  :toggle="() => toggleItem(item.id)"
+                  :index="index"
+                />
+              </div>
+            </template>
+            <template v-else>
+              <TimelineRow
+                v-for="(item, index) in group.items"
+                :key="item.id"
                 :item="item"
                 :expanded="isItemExpanded(item.id)"
-                :toggle="() => toggleItem(item.id)"
-                :index="index"
-              />
-            </div>
-          </template>
-          <template v-else>
-            <TimelineRow
-              v-for="(item, index) in group.items"
-              :key="item.id"
-              :item="item"
-              :expanded="isItemExpanded(item.id)"
-              :lazy-details="lazy"
-              :keep-details-mounted="keepMounted"
-              :data-enter-index="index"
-              @toggle="toggleItem(item.id)"
-              @retry="emit('detail-retry', item.id)"
-              @activate="emit('activate', item.id)"
-            >
-              <template v-if="$slots.label" #label="slotProps">
-                <slot name="label" v-bind="slotProps" />
-              </template>
-              <template v-if="$slots.primary" #primary="slotProps">
-                <slot name="primary" v-bind="slotProps" />
-              </template>
-            </TimelineRow>
-          </template>
-        </component>
+                :lazy-details="lazy"
+                :keep-details-mounted="keepMounted"
+                :data-enter-index="index"
+                @toggle="toggleItem(item.id)"
+                @retry="emit('detail-retry', item.id)"
+                @activate="emit('activate', item.id)"
+              >
+                <template v-if="$slots.label" #label="slotProps">
+                  <slot name="label" v-bind="slotProps" />
+                </template>
+                <template v-if="$slots.primary" #primary="slotProps">
+                  <slot name="primary" v-bind="slotProps" />
+                </template>
+              </TimelineRow>
+            </template>
+          </component>
+        </div>
       </div>
     </div>
   </div>

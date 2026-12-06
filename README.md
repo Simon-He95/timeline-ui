@@ -170,6 +170,22 @@ The library CSS is authored in `@layer timeline-ui`, so unlayered host CSS wins.
 Prefer tokens for normal customization. The full token list, dark values and
 live controls are in [Docs: Theming](https://timeline-ui.pages.dev/?view=docs#theming).
 
+### Capping a long group
+
+A group is unbounded: a host may append hundreds of rows to one group. Set
+`--timeline-ui-group-max-height` to keep the rail from pushing the rest of the
+page away; the rail then scrolls inside its own container. The default `none`
+keeps the unconstrained layout, and the header, summary and `group-extra`
+content stay outside the scroll area.
+
+```vue
+<TimelineGroup
+  :group="group"
+  :expanded="true"
+  :style="{ '--timeline-ui-group-max-height': '420px' }"
+/>
+```
+
 ## Documentation
 
 The live Docs cover concepts, host boundaries, accessibility, browser support,

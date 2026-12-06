@@ -125,6 +125,13 @@
 
   /* ---------- group body ---------- */
 
+  .timeline-ui .tl-group__scroll {
+    max-height: var(--timeline-ui-group-max-height);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
   .timeline-ui .tl-group__rail {
     display: flex;
     flex-direction: column;

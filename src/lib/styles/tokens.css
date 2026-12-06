@@ -22,6 +22,9 @@
     --timeline-ui-indent: 4px;
     --timeline-ui-rail-width: 1px;
     --timeline-ui-rail-offset: 8px;
+    /* `none` keeps the historical unconstrained rail; hosts opt into a
+       scroll window by setting a length. */
+    --timeline-ui-group-max-height: none;
 
     --timeline-ui-details-indent: 8px;
     --timeline-ui-details-margin-right: 8px;

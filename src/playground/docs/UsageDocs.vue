@@ -299,6 +299,7 @@
             <span>--timeline-ui-rail-color</span>
             <span>--timeline-ui-accent</span>
             <span>--timeline-ui-font</span>
+            <span>--timeline-ui-group-max-height</span>
             <span>all tokens</span>
           </div>
 
@@ -336,8 +337,10 @@
           </details>
 
           <div class="docs__callout">
-            The lab's <strong>Tokens</strong> tab edits every public token live, including the
-            default <code>--timeline-ui-indent</code> of <code>4px</code>.
+            The lab's <strong>Tokens</strong> tab edits the numeric and color tokens live,
+            including the default <code>--timeline-ui-indent</code> of <code>4px</code>.
+            <code>--timeline-ui-group-max-height</code> defaults to <code>none</code>, so it is
+            set in CSS rather than on a slider.
           </div>
         </section>
 
@@ -400,6 +403,12 @@ const tokenRows: DocTokenRow[] = [
     label: spec.label,
     value: DEFAULT_TOKENS[spec.key] ?? '',
   })),
+  {
+    group: 'Group',
+    key: '--timeline-ui-group-max-height',
+    label: 'Rail viewport; scrolls internally',
+    value: 'none',
+  },
   {
     group: 'Motion',
     key: '--timeline-ui-motion-ease',

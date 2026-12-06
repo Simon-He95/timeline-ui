@@ -271,6 +271,24 @@ describe('TimelineGroup', () => {
     expect(rows[1]!.attributes('data-enter-index')).toBe('1')
   })
 
+  it('wraps the rail in the scroll window container', () => {
+    const wrapper = mount(TimelineGroup, {
+      props: {
+        group: makeGroup({
+          items: [
+            { id: 'one', kind: 'tool', status: 'complete', label: 'One' },
+            { id: 'two', kind: 'tool', status: 'complete', label: 'Two' },
+          ],
+        }),
+        expanded: true,
+      },
+    })
+
+    const viewport = wrapper.find('.tl-reveal__clipper > .tl-group__scroll')
+    expect(viewport.exists()).toBe(true)
+    expect(viewport.find('.tl-group__rail').exists()).toBe(true)
+  })
+
   it('caps the enter stagger at index 8', () => {
     expect(timelineGroupStaggerDelayMs(0)).toBe(0)
     expect(timelineGroupStaggerDelayMs(8)).toBe(320)
