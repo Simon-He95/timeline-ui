@@ -5,6 +5,10 @@ All notable changes to `@simon_he/timeline-ui` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.6] - 2026-12-07
+
+Release 0.1.6.
+
 ## [0.1.5] - 2026-12-06
 
 Add a group max-height token and an internal scroll container for the rail
@@ -69,6 +73,7 @@ Initial public release.
   accent focus-visible rings and `prefers-reduced-motion` support.
 - Stylesheet export at `@simon_he/timeline-ui/style.css`.
 
+[0.1.6]: https://www.npmjs.com/package/@simon_he/timeline-ui/v/0.1.6
 [0.1.5]: https://www.npmjs.com/package/@simon_he/timeline-ui/v/0.1.5
 [0.1.4]: https://www.npmjs.com/package/@simon_he/timeline-ui/v/0.1.4
 [0.1.3]: https://www.npmjs.com/package/@simon_he/timeline-ui/v/0.1.3
