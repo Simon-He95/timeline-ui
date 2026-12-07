@@ -128,7 +128,7 @@
   .timeline-ui .tl-group__scroll {
     max-height: var(--timeline-ui-group-max-height);
     overflow-y: auto;
-    overscroll-behavior: contain;
+    overscroll-behavior: var(--timeline-ui-group-overscroll);
     scrollbar-width: thin;
   }
 
@@ -136,7 +136,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--timeline-ui-group-gap);
-    margin-top: var(--timeline-ui-group-gap);
+    margin-top: var(--timeline-ui-group-rail-margin-top);
     margin-left: var(--timeline-ui-rail-offset);
     padding-left: var(--timeline-ui-indent);
     border-left: var(--timeline-ui-rail-width) solid var(--timeline-ui-rail-color);

@@ -108,6 +108,7 @@
             <li>The group header reads icon, summary, chevron. The chevron follows the summary instead of being pushed to the edge.</li>
             <li>Rows read icon, label, optional primary parameter and an expandable chevron that follows the row content.</li>
             <li>The rail starts below the group header, aligns with the group icon center by default and is clipped by the reveal.</li>
+            <li>The rail viewport is the only scroll owner inside the group and exposes <code>data-timeline-group-scroll</code>; the rows column exposes <code>data-timeline-group-rail</code>. Hosts read those attributes instead of the BEM classes.</li>
             <li>Details align with the row icon edge. The shell is transparent; the host panel owns its surface.</li>
             <li>The summary and group-extra slots change header-adjacent content; the row slot can replace a whole row while the group header, rail and reveal stay fixed.</li>
           </ul>
@@ -342,6 +343,23 @@
             <code>--timeline-ui-group-max-height</code> defaults to <code>none</code>, so it is
             set in CSS rather than on a slider.
           </div>
+
+          <h3>Capping the rail</h3>
+          <p>
+            <code>--timeline-ui-group-max-height</code> bounds the rail viewport. To land on a
+            whole number of rows, multiply <code>--timeline-ui-group-row-step</code> (one line box
+            plus the row padding, maintained by the library) and zero
+            <code>--timeline-ui-group-rail-margin-top</code>, which is the header-to-rail offset
+            split out of <code>--timeline-ui-group-gap</code>.
+          </p>
+          <pre class="docs__snippet"><code>--timeline-ui-group-max-height: calc(12 * var(--timeline-ui-group-row-step));
+--timeline-ui-group-rail-margin-top: 0px;</code></pre>
+          <p>
+            <code>--timeline-ui-group-overscroll</code> (default <code>contain</code>) is the
+            viewport's <code>overscroll-behavior</code>. Set it to <code>auto</code> when the group
+            sits inside a host scroller that should keep receiving the wheel once the rail reaches
+            its top or bottom.
+          </p>
         </section>
 
         <footer class="docs__footer">
@@ -408,6 +426,24 @@ const tokenRows: DocTokenRow[] = [
     key: '--timeline-ui-group-max-height',
     label: 'Rail viewport; scrolls internally',
     value: 'none',
+  },
+  {
+    group: 'Group',
+    key: '--timeline-ui-group-row-step',
+    label: 'One row (line box + row padding)',
+    value: 'calc(var(--timeline-ui-line-height) + 2 * var(--timeline-ui-row-padding-y))',
+  },
+  {
+    group: 'Group',
+    key: '--timeline-ui-group-rail-margin-top',
+    label: 'Header-to-rail offset',
+    value: 'var(--timeline-ui-group-gap)',
+  },
+  {
+    group: 'Group',
+    key: '--timeline-ui-group-overscroll',
+    label: 'Wheel behavior at the rail edges',
+    value: 'contain',
   },
   {
     group: 'Motion',
@@ -753,6 +789,20 @@ const themeCode = `<TimelineGroup
   color: #38414b;
   font-family: var(--wb-mono);
   font-size: 0.9em;
+}
+
+.docs__snippet {
+  max-width: 70ch;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--wb-line);
+  border-radius: 8px;
+  background: #fff;
+  color: #38414b;
+  font-family: var(--wb-mono);
+  font-size: 11.5px;
+  line-height: 1.6;
+  overflow-x: auto;
 }
 
 .docs__callout {

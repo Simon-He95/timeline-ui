@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { defineComponent, h, nextTick, ref } from 'vue'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { TimelineGroup, type TimelineGroupVM } from '../src/lib'
 import { timelineGroupStaggerDelayMs } from '../src/lib/group-transition'
 import TimelineDetails from '../src/lib/components/TimelineDetails.vue'
@@ -289,6 +291,35 @@ describe('TimelineGroup', () => {
     expect(viewport.find('.tl-group__rail').exists()).toBe(true)
   })
 
+  it('exposes the scroll and rail elements through their data attributes', () => {
+    const group = makeGroup({
+      items: [
+        { id: 'one', kind: 'tool', status: 'complete', label: 'One' },
+      ],
+    })
+
+    // Hosts read and write `scrollTop` on the viewport and align windows to a
+    // row boundary through the rail, so both hooks must survive the BEM class
+    // names. The staggered rail renders through `TransitionGroup`, which needs
+    // the attribute to fall through to its tag element as well.
+    for (const staggerEnter of [false, true]) {
+      const wrapper = mount(TimelineGroup, {
+        props: { group, expanded: true, staggerEnter },
+      })
+
+      const viewport = wrapper.find('[data-timeline-group-scroll]')
+      expect(viewport.exists()).toBe(true)
+      expect(viewport.classes()).toContain('tl-group__scroll')
+
+      const rail = viewport.find('[data-timeline-group-rail]')
+      expect(rail.exists()).toBe(true)
+      expect(rail.classes()).toContain('tl-group__rail')
+      expect(rail.findAll('[data-enter-index]').length).toBeGreaterThan(0)
+
+      wrapper.unmount()
+    }
+  })
+
   it('caps the enter stagger at index 8', () => {
     expect(timelineGroupStaggerDelayMs(0)).toBe(0)
     expect(timelineGroupStaggerDelayMs(8)).toBe(320)
@@ -432,5 +463,40 @@ describe('TimelineDetails', () => {
     await wrapper.setProps({ expanded: false })
     expect(wrapper.find('.tl-details__shell').exists()).toBe(true)
     expect(wrapper.find('.tl-details').attributes('aria-hidden')).toBe('true')
+  })
+})
+
+// The scroll window is styled only through CSS, so a token that is declared but
+// never read (or read but never declared) has no runtime symptom. These checks
+// pin the two halves together.
+describe('stylesheet contract', () => {
+  // Resolve from the project root: Vite rewrites `new URL(..., import.meta.url)`
+  // asset references, so that form cannot read a stylesheet from disk here.
+  const stylesheet = (file: string): string =>
+    readFileSync(join(process.cwd(), 'src/lib/styles', file), 'utf8')
+      .replace(/\s+/g, ' ')
+
+  it('drives the rail viewport from its tokens', () => {
+    const timeline = stylesheet('timeline.css')
+
+    expect(timeline).toContain('@layer timeline-ui')
+    expect(timeline).toContain('overscroll-behavior: var(--timeline-ui-group-overscroll);')
+    expect(timeline).toContain('margin-top: var(--timeline-ui-group-rail-margin-top);')
+    expect(timeline).toContain('max-height: var(--timeline-ui-group-max-height);')
+  })
+
+  it('keeps the shipped defaults backward compatible', () => {
+    const tokens = stylesheet('tokens.css')
+
+    expect(tokens).toContain('@layer timeline-ui')
+    expect(tokens).toContain('--timeline-ui-group-overscroll: contain;')
+    expect(tokens).toContain(
+      '--timeline-ui-group-rail-margin-top: var(--timeline-ui-group-gap);',
+    )
+    expect(tokens).toContain(
+      '--timeline-ui-group-row-step: calc( '
+      + 'var(--timeline-ui-line-height) + 2 * var(--timeline-ui-row-padding-y) );',
+    )
+    expect(tokens).toContain('--timeline-ui-group-max-height: none;')
   })
 })

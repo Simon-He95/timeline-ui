@@ -19,12 +19,25 @@
     --timeline-ui-group-padding-x: 0px;
     --timeline-ui-group-padding-y: 4px;
     --timeline-ui-group-gap: 6px;
+    /* Header-to-rail offset. Split from `--timeline-ui-group-gap` so a host can
+       zero the gap above the first row without losing the inter-row rhythm. */
+    --timeline-ui-group-rail-margin-top: var(--timeline-ui-group-gap);
     --timeline-ui-indent: 4px;
     --timeline-ui-rail-width: 1px;
     --timeline-ui-rail-offset: 8px;
+    /* One single-line row, excluding the rail gap. Derived from the two layout
+       tokens a row is made of, so a host that caps the rail at N rows can write
+       `calc(N * var(--timeline-ui-group-row-step))` instead of re-deriving the
+       arithmetic. Restate it when `--timeline-ui-line-height` changes units. */
+    --timeline-ui-group-row-step: calc(
+      var(--timeline-ui-line-height) + 2 * var(--timeline-ui-row-padding-y)
+    );
     /* `none` keeps the historical unconstrained rail; hosts opt into a
        scroll window by setting a length. */
     --timeline-ui-group-max-height: none;
+    /* Wheel chaining at the rail edges. `contain` keeps the historical trap;
+       hosts that nest the group in an outer scroller set `auto`. */
+    --timeline-ui-group-overscroll: contain;
 
     --timeline-ui-details-indent: 8px;
     --timeline-ui-details-margin-right: 8px;
