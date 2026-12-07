@@ -33,6 +33,7 @@
             v-if="contentMounted"
             v-bind="railTransitionProps"
             class="tl-group__rail"
+            data-timeline-group-rail
           >
             <template v-if="$slots.row">
               <!-- Keyed wrapper: custom row DOM survives item payload updates. -->

@@ -186,6 +186,54 @@ content stay outside the scroll area.
 />
 ```
 
+To cap the rail at a whole number of rows instead of an arbitrary length, use
+`--timeline-ui-group-row-step`, which the library derives from the line box and
+the row padding. Zero `--timeline-ui-group-rail-margin-top` as well so the first
+row starts on the scroll box edge; it is split out of
+`--timeline-ui-group-gap`, so the inter-row gap stays intact.
+
+```vue
+<TimelineGroup
+  :group="group"
+  :expanded="true"
+  :style="{
+    '--timeline-ui-group-max-height': 'calc(12 * var(--timeline-ui-group-row-step))',
+    '--timeline-ui-group-rail-margin-top': '0px',
+  }"
+/>
+```
+
+`--timeline-ui-group-row-step` is a length, so it stays correct when
+`--timeline-ui-row-padding-y` changes. If you restate `--timeline-ui-line-height`
+in a different unit (for example a unitless `1.5`), restate the row step too.
+
+The rail viewport sets `overscroll-behavior` from
+`--timeline-ui-group-overscroll` (default `contain`). Hosts that nest the group
+inside their own scrolling page set `auto`, so the wheel chains to the outer
+container once the rail reaches its top or bottom:
+
+```vue
+<TimelineGroup
+  :group="group"
+  :style="{ '--timeline-ui-group-overscroll': 'auto' }"
+/>
+```
+
+### Host hooks
+
+The rail and its viewport carry stable data attributes, so host code does not
+have to select the BEM class names:
+
+- `[data-timeline-group-scroll]` — the scrolling viewport. Read or set its
+  `scrollTop`, `scrollHeight` and `clientHeight`; it is the only scroll owner
+  inside the group.
+- `[data-timeline-group-rail]` — the rows column. Iterate its children to align
+  a window to a row boundary; each row wrapper carries `data-enter-index`.
+
+Both attributes are present in the plain rail and in the `staggerEnter` rail,
+and both stay outside `data-tone`, props and slots, so they are not part of the
+visual API.
+
 ## Documentation
 
 The live Docs cover concepts, host boundaries, accessibility, browser support,
